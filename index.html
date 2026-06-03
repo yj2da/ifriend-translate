@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I-Friend Translate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-2xl w-full space-y-8">
+        <header class="text-center">
+            <h1 class="text-4xl font-extrabold text-indigo-700 tracking-tight mb-2">I-Friend Translate</h1>
+            <p class="text-slate-500 text-xs mt-1">*자연스럽게 번역이 되지않을 수도 있습니다</p>
+        </header>
+
+        <main class="glass-card rounded-3xl p-6 md:p-8 space-y-6">
+            <!-- Language Selector for Voice -->
+            <div class="flex justify-center space-x-2 mb-2">
+                <button onclick="setVoiceLang('ko-KR')" id="lang-ko" class="voice-lang-btn active-lang text-xs px-3 py-1 rounded-full border border-indigo-200 transition-all">한국어</button>
+                <button onclick="setVoiceLang('en-US')" id="lang-en" class="voice-lang-btn text-xs px-3 py-1 rounded-full border border-slate-200 transition-all text-slate-400">English</button>
+                <button onclick="setVoiceLang('ja-JP')" id="lang-ja" class="voice-lang-btn text-xs px-3 py-1 rounded-full border border-slate-200 transition-all text-slate-400">日本語</button>
+                <button onclick="setVoiceLang('zh-CN')" id="lang-zh" class="voice-lang-btn text-xs px-3 py-1 rounded-full border border-slate-200 transition-all text-slate-400">中文</button>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="relative">
+                    <textarea id="userInput" rows="4" 
+                        class="w-full p-4 pr-12 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-lg"
+                        placeholder="번역할 문장을 입력하세요..."></textarea>
+                    <button id="micBtn" class="absolute right-4 top-4 text-slate-400 hover:text-indigo-600 transition-colors text-xl">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+                <button id="translateBtn" 
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-2xl transition-all shadow-lg hover:shadow-indigo-200 flex items-center justify-center space-x-2">
+                    <span id="btnText">번역하기</span>
+                    <div id="loader" class="hidden animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full"></div>
+                </button>
+            </div>
+
+            <div id="results" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 hidden"></div>
+
+            <div id="statusMsg" class="text-center text-sm text-slate-400 hidden">
+                번역 완료! ✨
+            </div>
+        </main>
+
+        <footer class="text-center text-slate-400 text-xs">
+            © 2026 I-Friend Translate | Powered by Google Cloud Translation
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
