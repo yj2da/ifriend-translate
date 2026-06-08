@@ -7,6 +7,7 @@ const translateBtn = document.getElementById('translateBtn');
 const btnText = document.getElementById('btnText');
 const loader = document.getElementById('loader');
 const resultsDiv = document.getElementById('results');
+const placeholder = document.getElementById('placeholder');
 const statusMsg = document.getElementById('statusMsg');
 
 const targets = [
@@ -23,7 +24,9 @@ async function translate() {
 
     setLoading(true);
     resultsDiv.innerHTML = '';
-    resultsDiv.classList.remove('hidden');
+    resultsDiv.classList.add('hidden');
+    placeholder.classList.remove('hidden');
+    statusMsg.classList.add('hidden');
 
     try {
         // 모든 언어로 동시에 번역 요청
@@ -53,11 +56,15 @@ async function translate() {
         const sourceLangCode = results[0].detectedSourceLanguage;
 
         displayResults(results, sourceLangCode);
+        
+        resultsDiv.classList.remove('hidden');
+        placeholder.classList.add('hidden');
         statusMsg.classList.remove('hidden');
 
     } catch (error) {
         console.error("Google Translate Error:", error);
         alert(`번역 실패: ${error.message}\n(Cloud Translation API가 활성화되어 있는지 확인해 주세요)`);
+        placeholder.classList.remove('hidden');
     } finally {
         setLoading(false);
     }
@@ -67,27 +74,28 @@ function displayResults(results, sourceLangCode) {
     results.forEach(res => {
         const isDetected = (res.code === sourceLangCode || (sourceLangCode === 'zh' && res.code === 'zh-CN'));
         const card = document.createElement('div');
-        card.className = `p-4 rounded-2xl border transition-all ${
+        card.className = `p-6 rounded-3xl border transition-all ${
             isDetected 
-            ? "bg-indigo-50 border-indigo-200 ring-2 ring-indigo-500/20" 
-            : "bg-white border-slate-100 shadow-sm"
-        } space-y-2`;
+            ? "bg-indigo-50 border-indigo-200 ring-4 ring-indigo-500/10" 
+            : "bg-white border-slate-100 shadow-sm hover:shadow-md"
+        } space-y-4`;
         
         card.innerHTML = `
             <div class="flex justify-between items-center">
-                <span class="text-[10px] font-bold ${isDetected ? "text-indigo-600" : "text-slate-400"} uppercase tracking-widest">
+                <span class="text-sm font-bold ${isDetected ? "text-indigo-600" : "text-slate-400"} uppercase tracking-widest flex items-center">
+                    <span class="w-2 h-2 rounded-full ${isDetected ? "bg-indigo-600" : "bg-slate-300"} mr-2"></span>
                     ${res.name} ${isDetected ? "(원본)" : ""}
                 </span>
-                <div class="flex space-x-2">
-                    <button class="tts-btn text-slate-300 hover:text-indigo-500 transition-colors" data-text="${res.translatedText}" data-lang="${res.tts}">
+                <div class="flex space-x-3">
+                    <button class="tts-btn text-slate-300 hover:text-indigo-500 transition-colors text-xl" data-text="${res.translatedText}" data-lang="${res.tts}">
                         <i class="fas fa-volume-up"></i>
                     </button>
-                    <button class="copy-btn text-slate-300 hover:text-indigo-500 transition-colors" data-text="${res.translatedText}">
+                    <button class="copy-btn text-slate-300 hover:text-indigo-500 transition-colors text-xl" data-text="${res.translatedText}">
                         <i class="far fa-copy"></i>
                     </button>
                 </div>
             </div>
-            <p class="text-sm ${isDetected ? "text-indigo-900 font-medium" : "text-slate-700"} leading-relaxed">${res.translatedText}</p>
+            <p class="text-2xl ${isDetected ? "text-indigo-900 font-bold" : "text-slate-800 font-semibold"} leading-normal whitespace-pre-wrap">${res.translatedText}</p>
         `;
         resultsDiv.appendChild(card);
     });

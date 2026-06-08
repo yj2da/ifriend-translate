@@ -18,41 +18,59 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-4">
-    <div class="max-w-2xl w-full space-y-8">
+    <div class="max-w-[1600px] w-full space-y-6">
         <header class="text-center">
-            <h1 class="text-4xl font-extrabold text-indigo-700 tracking-tight mb-2">I-Friend Translate</h1>
-            <p class="text-slate-500 text-xs mt-1">*자연스럽게 번역이 되지않을 수도 있습니다</p>
+            <h1 class="text-5xl font-extrabold text-indigo-700 tracking-tight">I-Friend Translate</h1>
+            <p class="text-slate-500 text-sm mt-1">*자연스럽게 번역이 되지않을 수도 있습니다</p>
         </header>
 
-        <main class="glass-card rounded-3xl p-6 md:p-8 space-y-6">
-            <!-- Language Selector for Voice -->
-            <div class="flex justify-center space-x-2 mb-2">
-                <button onclick="setVoiceLang('ko-KR')" id="lang-ko" class="voice-lang-btn active-lang text-xs px-3 py-1 rounded-full border border-indigo-200 transition-all">한국어</button>
-                <button onclick="setVoiceLang('en-US')" id="lang-en" class="voice-lang-btn text-xs px-3 py-1 rounded-full border border-slate-200 transition-all text-slate-400">English</button>
-                <button onclick="setVoiceLang('ja-JP')" id="lang-ja" class="voice-lang-btn text-xs px-3 py-1 rounded-full border border-slate-200 transition-all text-slate-400">日本語</button>
-                <button onclick="setVoiceLang('zh-CN')" id="lang-zh" class="voice-lang-btn text-xs px-3 py-1 rounded-full border border-slate-200 transition-all text-slate-400">中文</button>
-            </div>
-            
-            <div class="space-y-4">
-                <div class="relative">
-                    <textarea id="userInput" rows="4" 
-                        class="w-full p-4 pr-12 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-lg"
+        <main class="grid grid-cols-1 xl:grid-cols-5 gap-8 items-start">
+            <!-- Left Side: Input Widget (2/5 width) -->
+            <div class="xl:col-span-2 glass-card rounded-3xl p-8 space-y-6 h-full flex flex-col">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-bold text-slate-800">입력</h2>
+                    <!-- Language Selector for Voice -->
+                    <div class="flex space-x-2">
+                        <button onclick="setVoiceLang('ko-KR')" id="lang-ko" class="voice-lang-btn active-lang text-xs px-3 py-1.5 rounded-full border border-indigo-200 transition-all">한국어</button>
+                        <button onclick="setVoiceLang('en-US')" id="lang-en" class="voice-lang-btn text-xs px-3 py-1.5 rounded-full border border-slate-200 transition-all text-slate-400">English</button>
+                        <button onclick="setVoiceLang('ja-JP')" id="lang-ja" class="voice-lang-btn text-xs px-3 py-1.5 rounded-full border border-slate-200 transition-all text-slate-400">日本語</button>
+                        <button onclick="setVoiceLang('zh-CN')" id="lang-zh" class="voice-lang-btn text-xs px-3 py-1.5 rounded-full border border-slate-200 transition-all text-slate-400">中文</button>
+                    </div>
+                </div>
+                
+                <div class="relative flex-grow">
+                    <textarea id="userInput" 
+                        class="w-full h-80 xl:h-[550px] p-6 pr-14 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-2xl font-medium leading-relaxed"
                         placeholder="번역할 문장을 입력하세요..."></textarea>
-                    <button id="micBtn" class="absolute right-4 top-4 text-slate-400 hover:text-indigo-600 transition-colors text-xl">
+                    <button id="micBtn" class="absolute right-6 top-6 text-slate-400 hover:text-indigo-600 transition-colors text-2xl">
                         <i class="fas fa-microphone"></i>
                     </button>
                 </div>
+
                 <button id="translateBtn" 
-                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-2xl transition-all shadow-lg hover:shadow-indigo-200 flex items-center justify-center space-x-2">
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-bold py-6 px-6 rounded-2xl transition-all shadow-lg hover:shadow-indigo-200 flex items-center justify-center space-x-2">
                     <span id="btnText">번역하기</span>
-                    <div id="loader" class="hidden animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full"></div>
+                    <div id="loader" class="hidden animate-spin h-6 w-6 border-2 border-white border-t-transparent rounded-full"></div>
                 </button>
             </div>
 
-            <div id="results" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 hidden"></div>
+            <!-- Right Side: Results Widget (3/5 width) -->
+            <div class="xl:col-span-3 glass-card rounded-3xl p-8 flex flex-col h-full min-h-[500px] xl:h-[750px]">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">번역 결과</h2>
+                    <div id="statusMsg" class="text-sm text-indigo-500 font-medium hidden">
+                        ✨ 번역 완료
+                    </div>
+                </div>
+                
+                <div id="results" class="flex-grow overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 pr-2 custom-scrollbar hidden">
+                    <!-- Results will be injected here (2x2 Grid) -->
+                </div>
 
-            <div id="statusMsg" class="text-center text-sm text-slate-400 hidden">
-                번역 완료! ✨
+                <div id="placeholder" class="flex-grow flex flex-col items-center justify-center text-slate-300 space-y-4">
+                    <i class="fas fa-language text-8xl"></i>
+                    <p class="text-xl">번역 버튼을 누르면 4개 국어가 동시에 표시됩니다.</p>
+                </div>
             </div>
         </main>
 
@@ -60,6 +78,13 @@
             © 2026 I-Friend Translate | Powered by Google Cloud Translation
         </footer>
     </div>
+
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
 
     <script src="app.js"></script>
 </body>
